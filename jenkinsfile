@@ -1,0 +1,62 @@
+
+pipeline {
+    agent any
+
+    triggers {
+        githubPush()
+    }
+
+    tools {
+        jdk 'jdk25'
+        maven 'maven3'
+    }
+
+    stages {
+
+        stage('Checkout') {
+            steps {
+                git branch: 'main',
+                    url: 'https://github.com/elakshmi0411-ctrl/practice_test'
+            }
+        }
+
+        stage('Build') {
+            steps {
+                echo 'Building Maven project...'
+                bat 'mvn clean compile'
+            }
+        }
+
+        stage('Unit Tests') {
+            steps {
+                echo 'Running JUnit test cases...'
+                bat 'mvn test'
+            }
+        }
+
+        stage('Package') {
+            steps {
+                echo 'Packaging Maven application...'
+                bat 'mvn package'
+            }
+        }
+    }
+
+    post {
+        success {
+            echo 'CI pipeline completed successfully.'
+        }
+
+        failure {
+            echo 'CI pipeline failed. Check console Output.'
+        }
+
+        always {
+            junit testResults: 'target/surefire-reports/*.xml',
+                allowEmptyResults: true
+
+            archiveArtifacts artifacts: 'target/*.jar',
+                allowEmptyArchive: true
+        }
+    }
+}
