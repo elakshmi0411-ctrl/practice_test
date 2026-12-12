@@ -41,7 +41,7 @@ pipeline {
                 echo 'Performing SonarQube Analysis'
 
                 withSonarQubeEnv('SonarQube-Local') {
-                    bat 'mvn org.sonarsource.scanner.maven:sonar-maven-plugin:5.0.0.4389:sonar -Dsonar.projectKey=p2 -Dsonar.projectName=practice1'
+                    bat 'mvn org.sonarsource.scanner.maven:sonar-maven-plugin:5.0.0.4389:sonar -Dsonar.projectKey=P2 -Dsonar.projectName=practice1'
                 }
             }
         }
