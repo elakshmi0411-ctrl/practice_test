@@ -2,61 +2,66 @@
 pipeline {
     agent any
 
-    triggers {
-        githubPush()
-    }
-
     tools {
-        jdk 'jdk25'
-        maven 'maven3'
+        jdk 'JDK 25'
+        maven 'Maven-3.10'
     }
 
     stages {
 
-        stage('Checkout') {
+        stage('Git Checkout') {
             steps {
-                git branch: 'main',
-                    url: 'https://github.com/elakshmi0411-ctrl/practice_test'
+                echo 'Fetching source code from GitHub'
+                checkout scm
             }
         }
 
-        stage('Build') {
+        stage('Maven Validation') {
             steps {
-                echo 'Building Maven project...'
-                bat 'mvn clean compile'
+                echo 'Validating Maven Project'
+                bat 'mvn validate'
             }
         }
 
-        stage('Unit Tests') {
+        stage('Build and Test') {
             steps {
-                echo 'Running JUnit test cases...'
-                bat 'mvn test'
+                echo 'Compiling and Running JUnit Tests'
+                bat 'mvn clean package'
+            }
+            post {
+                always {
+                    junit testResults: '**/target/surefire-reports/*.xml',
+                          allowEmptyResults: true
+                }
             }
         }
 
-        stage('Package') {
+        stage('SonarQube Analysis') {
             steps {
-                echo 'Packaging Maven application...'
-                bat 'mvn package'
+                echo 'Performing SonarQube Analysis'
+
+                withSonarQubeEnv('SonarQube-Local') {
+                    bat 'mvn org.sonarsource.scanner.maven:sonar-maven-plugin:5.0.0.4389:sonar -Dsonar.projectKey=practice -Dsonar.projectName=practice'
+                }
+            }
+        }
+
+        stage('Archive JAR') {
+            steps {
+                echo 'Archiving Maven JAR'
+                archiveArtifacts artifacts: 'target/*.jar',
+                                 allowEmptyArchive: true
             }
         }
     }
 
     post {
         success {
-            echo 'CI pipeline completed successfully.'
+            echo 'Build, JUnit and SonarQube Analysis Successful!'
         }
 
         failure {
-            echo 'CI pipeline failed. Check console Output.'
-        }
-
-        always {
-            junit testResults: 'target/surefire-reports/*.xml',
-                allowEmptyResults: true
-
-            archiveArtifacts artifacts: 'target/*.jar',
-                allowEmptyArchive: true
+            echo 'Pipeline Failed. Check Console Output.'
         }
     }
 }
