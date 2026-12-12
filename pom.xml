@@ -10,8 +10,7 @@
     <version>0.0.1-SNAPSHOT</version>
 
     <properties>
-        <!-- Change 17 to 21 if your Jenkins JDK tool is configured for JDK 21 -->
-        <maven.compiler.release>17</maven.compiler.release>
+        <maven.compiler.release>25</maven.compiler.release>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
 
         <junit.version>5.12.2</junit.version>
@@ -36,11 +35,13 @@
 
     <build>
         <plugins>
-
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-compiler-plugin</artifactId>
                 <version>3.15.0</version>
+                <configuration>
+                    <release>25</release>
+                </configuration>
             </plugin>
 
             <plugin>
@@ -51,7 +52,6 @@
                     <useModulePath>false</useModulePath>
                 </configuration>
             </plugin>
-
         </plugins>
     </build>
 
