@@ -10,16 +10,14 @@
     <artifactId>practice_test</artifactId>
     <version>0.0.1-SNAPSHOT</version>
 
-    <name>practice_test</name>
-
     <properties>
         <maven.compiler.release>25</maven.compiler.release>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
 
         <junit.version>5.12.2</junit.version>
 
-        <sonar.projectKey>practice</sonar.projectKey>
-        <sonar.projectName>practice</sonar.projectName>
+        <sonar.projectKey>practice_test</sonar.projectKey>
+        <sonar.projectName>practice_test</sonar.projectName>
         <sonar.host.url>http://localhost:9000</sonar.host.url>
         <sonar.sources>src/main/java</sonar.sources>
         <sonar.tests>src/test/java</sonar.tests>
