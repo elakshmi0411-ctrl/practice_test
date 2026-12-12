@@ -16,8 +16,8 @@
 
         <junit.version>5.12.2</junit.version>
 
-        <sonar.projectKey>practice_test</sonar.projectKey>
-        <sonar.projectName>practice_test</sonar.projectName>
+        <sonar.projectKey>practice1</sonar.projectKey>
+        <sonar.projectName>practice1</sonar.projectName>
         <sonar.host.url>http://localhost:9000</sonar.host.url>
         <sonar.sources>src/main/java</sonar.sources>
         <sonar.tests>src/test/java</sonar.tests>
