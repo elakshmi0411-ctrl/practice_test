@@ -15,7 +15,7 @@
 
         <junit.version>5.12.2</junit.version>
 
-        <sonar.projectKey>p3</sonar.projectKey>
+        <sonar.projectKey>p4</sonar.projectKey>
         <sonar.projectName>p3</sonar.projectName>
         <sonar.host.url>http://localhost:9000</sonar.host.url>
         <sonar.sources>src/main/java</sonar.sources>
